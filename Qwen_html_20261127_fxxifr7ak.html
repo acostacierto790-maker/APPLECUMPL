@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUMPLEAPP - VI APSTI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #E8E0F0 0%, #D5C8E8 50%, #C4B5DB 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ===== PHONE FRAME ===== */
+.phone {
+  width: 390px;
+  height: 844px;
+  background: #1a1a2e;
+  border-radius: 50px;
+  padding: 12px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4), 0 0 0 2px #333, inset 0 0 0 2px #444;
+  position: relative;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: #F8F5FC;
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+}
+
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 32px;
+  background: #1a1a2e;
+  border-radius: 0 0 22px 22px;
+  z-index: 1000;
+}
+
+/* ===== SCREENS ===== */
+.screen {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  flex-direction: column;
+  background: #F8F5FC;
+}
+
+.screen.active { display: flex; }
+
+/* ===== SPLASH ===== */
+#splash {
+  background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 55%, #EDE0F8 100%);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 30px;
+}
+
+.splash-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 26px;
+  animation: floatH 3s ease-in-out infinite;
+}
+
+.heart:nth-child(1) { top: 14%; left: 14%; animation-delay: 0s; }
+.heart:nth-child(2) { top: 24%; right: 16%; animation-delay: 1s; }
+.heart:nth-child(3) { top: 34%; left: 12%; animation-delay: 2s; }
+
+@keyframes floatH {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.15); }
+}
+
+.splash-cake {
+  font-size: 110px;
+  margin-bottom: 5px;
+  animation: bounceCake 2s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(155,89,182,0.25));
+}
+
+@keyframes bounceCake {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.splash-title {
+  font-size: 46px;
+  font-weight: 900;
+  color: #5B1FA0;
+  text-shadow: 3px 3px 0 #D8B4FE;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.splash-sub {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 28px;
+  line-height: 1.4;
+}
+
+.splash-badge {
+  background: #D8B4FE;
+  color: #5B1FA0;
+  padding: 12px 34px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 28px;
+  border: 2px solid #B89DE8;
+}
+
+.btn-inicio {
+  background: linear-gradient(135deg, #9B59B6, #5B1FA0);
+  color: white;
+  border: none;
+  padding: 18px 60px;
+  border-radius: 30px;
+  font-size: 21px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(91,31,160,0.35);
+  font-family: 'Nunito', sans-serif;
+  transition: transform 0.2s;
+}
+
+.btn-inicio:active { transform: scale(0.96); }
+
+.wave-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  overflow: hidden;
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  background: linear-gradient(135deg, #9B59B6, #5B1FA0);
+  color: white;
+  padding: 42px 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.hdr-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background: white;
+  border-radius: 2px;
+}
+
+/* ===== SCROLL CONTENT ===== */
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+.scroll-content::-webkit-scrollbar { display: none; }
+
+/* ===== HOME ===== */
+.welcome-section { padding: 18px 18px 10px; }
+.welcome-title { font-size: 24px; font-weight: 900; color: #1a1a2e; }
+.welcome-sub { font-size: 14px; color: #888; margin-top: 2px; }
+
+.stats-row {
+  display: flex;
+  gap: 10px;
+  padding: 12px 18px;
+}
+
+.stat-card {
+  flex: 1;
+  background: #F3E8FF;
+  border-radius: 16px;
+  padding: 16px 8px;
+  text-align: center;
+  border: 1px solid #D8B4FE;
+}
+
+.stat-icon { font-size: 28px; margin-bottom: 4px; }
+.stat-number { font-size: 28px; font-weight: 900; color: #1a1a2e; }
+.stat-label { font-size: 11px; font-weight: 700; color: #6B5B7B; }
+
+.section-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1a1a2e;
+  padding: 14px 18px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.empty-card {
+  margin: 0 18px 16px;
+  padding: 32px 18px;
+  border-radius: 18px;
+  text-align: center;
+  border: 2px solid;
+}
+
+.empty-card.pink { background: #FDE8F4; border-color: #FBCFE8; }
+.empty-card.purple { background: #F3E8FF; border-color: #D8B4FE; }
+.empty-card .emoji { font-size: 44px; margin-bottom: 8px; }
+.empty-card .msg { font-size: 14px; font-weight: 700; color: #6B5B7B; line-height: 1.5; }
+
+.btn-register {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 18px 20px;
+  background: linear-gradient(135deg, #9B59B6, #5B1FA0);
+  color: white;
+  border: none;
+  padding: 17px;
+  border-radius: 24px;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(91,31,160,0.3);
+  font-family: 'Nunito', sans-serif;
+  width: calc(100% - 36px);
+  transition: transform 0.2s;
+}
+
+.btn-register:active { transform: scale(0.97); }
+
+/* ===== LISTA ===== */
+.search-bar {
+  margin: 14px 18px;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #E0D8EA;
+  border-radius: 22px;
+  padding: 11px 16px;
+  gap: 8px;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  font-size: 15px;
+  font-family: 'Nunito', sans-serif;
+  flex: 1;
+  color: #1a1a2e;
+  background: transparent;
+}
+
+.search-bar input::placeholder { color: #aaa; }
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 18px;
+  margin-bottom: 14px;
+}
+
+.filter-tab {
+  flex: 1;
+  padding: 9px;
+  border-radius: 18px;
+  border: 2px solid #D8B4FE;
+  background: #F3E8FF;
+  color: #5B1FA0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.2s;
+}
+
+.filter-tab.active {
+  background: #5B1FA0;
+  color: white;
+  border-color: #5B1FA0;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 18px;
+  margin-bottom: 10px;
+}
+
+.list-header h3 { font-size: 16px; font-weight: 800; color: #1a1a2e; }
+.list-header span { font-size: 13px; font-weight: 700; color: #888; }
+
+.empty-list {
+  margin: 0 18px;
+  padding: 50px 20px;
+  border-radius: 18px;
+  border: 2px dashed #D8B4FE;
+  background: #FAF5FF;
+  text-align: center;
+  position: relative;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-list .emoji { font-size: 55px; margin-bottom: 10px; }
+.empty-list .msg { font-size: 15px; font-weight: 700; color: #888; }
+
+.fab {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9B59B6, #5B1FA0);
+  color: white;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(91,31,160,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.member-list { padding: 0 18px; }
+
+.member-card {
+  background: #F3E8FF;
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #D8B4FE;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.member-card:active { transform: scale(0.98); }
+
+.member-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9B59B6, #5B1FA0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.member-info { flex: 1; min-width: 0; }
+.member-name { font-size: 15px; font-weight: 800; color: #1a1a2e; }
+.member-role { font-size: 12px; font-weight: 600; color: #888; }
+.member-bday { font-size: 12px; font-weight: 700; color: #9B59B6; }
+
+.member-actions { display: flex; gap: 4px; }
+.member-actions button {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.member-actions button:active { background: #D8B4FE; }
+
+/* ===== CALENDAR ===== */
+.calendar-container {
+  margin: 14px 18px;
+  background: white;
+  border-radius: 18px;
+  border: 1px solid #D8B4FE;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(91,31,160,0.08);
+}
+
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: #F3E8FF;
+}
+
+.calendar-nav button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #5B1FA0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+}
+
+.calendar-nav button:active { background: #D8B4FE; }
+.calendar-nav .month-year { font-size: 17px; font-weight: 800; color: #1a1a2e; }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 8px;
+  gap: 2px;
+}
+
+.calendar-grid .day-header {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #5B1FA0;
+  padding: 8px 0;
+  background: #F3E8FF;
+  border-radius: 8px;
+}
+
+.calendar-grid .day-cell {
+  text-align: center;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a2e;
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+.calendar-grid .day-cell:active { background: #F3E8FF; }
+.calendar-grid .day-cell.today {
+  background: #5B1FA0;
+  color: white;
+  box-shadow: 0 3px 10px rgba(91,31,160,0.3);
+}
+
+.calendar-grid .day-cell.has-birthday::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  background: #F43F7A;
+  border-radius: 50%;
+}
+
+.calendar-grid .day-cell.empty { cursor: default; }
+
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6B5B7B;
+}
+
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+.legend-dot.birthday { background: #F43F7A; }
+.legend-dot.today { background: #5B1FA0; }
+
+.day-birthdays {
+  margin: 0 18px 16px;
+  padding: 28px 18px;
+  border-radius: 18px;
+  border: 2px dashed #D8B4FE;
+  background: #FAF5FF;
+  text-align: center;
+}
+
+.day-birthdays .emoji { font-size: 44px; margin-bottom: 8px; }
+.day-birthdays .msg { font-size: 14px; font-weight: 700; color: #888; }
+
+/* ===== PROXIMOS ===== */
+.upcoming-list { padding: 14px 18px; }
+
+.upcoming-card {
+  background: #F3E8FF;
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #D8B4FE;
+  cursor: pointer;
+}
+
+.upcoming-card:active { transform: scale(0.98); }
+
+.upcoming-days {
+  background: linear-gradient(135deg, #9B59B6, #5B1FA0);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.upcoming-days .num { font-size: 18px; font-weight: 900; line-height: 1; }
+.upcoming-days .label { font-size: 9px; font-weight: 700; }
+
+.upcoming-info { flex: 1; }
+.upcoming-info .name { font-size: 15px; font-weight: 800; color: #1a1a2e; }
+.upcoming-info .date { font-size: 12px; font-weight: 600; color: #888; }
+.upcoming-emoji { font-size: 26px; }
+
+/* ===== MAS ===== */
+.more-section { padding: 18px; }
+
+.more-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  background: #F3E8FF;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border: 1px solid #D8B4FE;
+}
+
+.more-item:active { transform: scale(0.98); }
+.more-item .more-icon { font-size: 22px; }
+.more-item .more-text { font-size: 15px; font-weight: 700; color: #1a1a2e; flex: 1; }
+.more-item .more-arrow { color: #aaa; font-size: 16px; }
+
+.app-info {
+  text-align: center;
+  padding: 24px 18px;
+  color: #888;
+}
+
+.app-info .logo { font-size: 36px; margin-bottom: 8px; }
+.app-info .name { font-size: 20px; font-weight: 900; color: #5B1FA0; }
+.app-info .version { font-size: 12px; margin-top: 4px; }
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #EDE7FB;
+  display: flex;
+  padding: 6px 4px 22px;
+  z-index: 50;
+  box-shadow: 0 -2px 12px rgba(91,31,160,0.06);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: none;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+}
+
+.nav-item.active { background: #F3E8FF; }
+.nav-item .nav-icon { font-size: 22px; }
+.nav-item .nav-label { font-size: 10px; font-weight: 700; color: #aaa; }
+.nav-item.active .nav-label { color: #5B1FA0; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: white;
+  border-radius: 22px 22px 0 0;
+  width: 100%;
+  padding: 22px 18px 36px;
+  max-height: 80%;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.modal-handle {
+  width: 36px;
+  height: 4px;
+  background: #D8B4FE;
+  border-radius: 2px;
+  margin: 0 auto 18px;
+}
+
+.modal h2 {
+  font-size: 20px;
+  font-weight: 900;
+  color: #1a1a2e;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.form-group { margin-bottom: 14px; }
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6B5B7B;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #E0D8EA;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  color: #1a1a2e;
+  outline: none;
+  background: #FAF5FF;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: #9B59B6; }
+
+.form-group textarea { resize: vertical; min-height: 60px; }
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid #D8B4FE;
+  background: white;
+  color: #5B1FA0;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+}
+
+.btn-save {
+  flex: 2;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #9B59B6, #5B1FA0);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 3px 10px rgba(91,31,160,0.3);
+}
+
+/* ===== DETAIL MODAL ===== */
+.detail-header {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #EDE7FB;
+  margin-bottom: 16px;
+}
+
+.detail-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 auto 10px;
+  background: linear-gradient(135deg, #9B59B6, #5B1FA0);
+}
+
+.detail-name { font-size: 20px; font-weight: 900; color: #1a1a2e; }
+.detail-sub { font-size: 13px; color: #888; margin-top: 3px; }
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  background: #F3E8FF;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.detail-row .ic { font-size: 18px; width: 22px; text-align: center; }
+.detail-row .lb { font-size: 10px; color: #888; font-weight: 700; text-transform: uppercase; }
+.detail-row .vl { font-size: 14px; font-weight: 700; color: #1a1a2e; }
+
+.detail-notes {
+  padding: 12px;
+  background: #F3E8FF;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.detail-notes .lb { font-size: 10px; color: #888; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
+.detail-notes .tx { font-size: 14px; line-height: 1.5; color: #1a1a2e; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: #1a1a2e;
+  color: white;
+  padding: 11px 22px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 300;
+  transition: transform 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== SIDE MENU ===== */
+.side-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 150;
+  display: none;
+}
+
+.side-overlay.active { display: block; }
+
+.side-menu {
+  position: absolute;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100%;
+  background: white;
+  z-index: 160;
+  transition: left 0.3s ease;
+  padding: 50px 18px 18px;
+}
+
+.side-menu.active { left: 0; }
+
+.side-menu-header {
+  text-align: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #EDE7FB;
+  margin-bottom: 16px;
+}
+
+.side-menu-header .emoji { font-size: 46px; }
+.side-menu-header h3 { font-size: 17px; font-weight: 900; color: #5B1FA0; margin-top: 6px; }
+.side-menu-header p { font-size: 12px; color: #888; }
+
+.side-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.side-menu-item:active { background: #F3E8FF; }
+.side-menu-item .sm-icon { font-size: 18px; }
+.side-menu-item .sm-text { font-size: 14px; font-weight: 700; color: #1a1a2e; }
+
+/* ===== CONFETTI ===== */
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 250;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  animation: confettiFall 3s ease-in forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(844px) rotate(720deg); opacity: 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 420px) {
+  body { padding: 0; background: #F8F5FC; }
+  .phone {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .phone-screen { border-radius: 0; }
+  .notch { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="phone-screen">
+    <div class="notch"></div>
+    <div class="toast" id="toast"></div>
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- SIDE MENU -->
+    <div class="side-overlay" id="sideOverlay" onclick="toggleMenu()"></div>
+    <div class="side-menu" id="sideMenu">
+      <div class="side-menu-header">
+        <div class="emoji">🎂</div>
+        <h3>CUMPLEAPP</h3>
+        <p>VI - APSTI</p>
+      </div>
+      <div class="side-menu-item" onclick="goTo('home'); toggleMenu();"><span class="sm-icon">🏠</span><span class="sm-text">Inicio</span></div>
+      <div class="side-menu-item" onclick="goTo('lista'); toggleMenu();"><span class="sm-icon">👥</span><span class="sm-text">Mis Compañeros</span></div>
+      <div class="side-menu-item" onclick="goTo('calendario'); toggleMenu();"><span class="sm-icon">📅</span><span class="sm-text">Calendario</span></div>
+      <div class="side-menu-item" onclick="goTo('proximos'); toggleMenu();"><span class="sm-icon">🎂</span><span class="sm-text">Próximos</span></div>
+      <div class="side-menu-item" onclick="goTo('mas'); toggleMenu();"><span class="sm-icon">⭐</span><span class="sm-text">Más</span></div>
+      <div class="side-menu-item" onclick="exportar(); toggleMenu();"><span class="sm-icon">📤</span><span class="sm-text">Exportar datos</span></div>
+      <div class="side-menu-item" onclick="importar(); toggleMenu();"><span class="sm-icon">📥</span><span class="sm-text">Importar datos</span></div>
+    </div>
+
+    <!-- ===== SPLASH ===== -->
+    <div class="screen active" id="splash">
+      <div class="splash-hearts">
+        <div class="heart">💜</div>
+        <div class="heart">💗</div>
+        <div class="heart">💜</div>
+      </div>
+      <div class="splash-cake">🎂</div>
+      <h1 class="splash-title">CUMPLEAPP</h1>
+      <p class="splash-sub">¡Recordemos juntos<br>cada cumpleaños!</p>
+      <div class="splash-badge">VI - APSTI</div>
+      <button class="btn-inicio" onclick="goTo('home')">INICIO <span>→</span></button>
+      <div class="wave-bottom">
+        <svg viewBox="0 0 390 110" preserveAspectRatio="none" style="position:absolute;bottom:0;width:100%">
+          <path d="M0,70 Q100,35 200,60 T390,45 L390,110 L0,110 Z" fill="#EDE0F8" opacity="0.7"/>
+          <path d="M0,85 Q150,55 250,75 T390,60 L390,110 L0,110 Z" fill="#D8B4FE" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ===== HOME ===== -->
+    <div class="screen" id="home">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">¡ VI - APSTI</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="welcome-section">
+          <h2 class="welcome-title">¡Bienvenidos! 🎉</h2>
+          <p class="welcome-sub">Celebremos juntos cada fecha especial.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-number" id="stTotal">0</div><div class="stat-label">Total</div></div>
+          <div class="stat-card"><div class="stat-icon">🎓</div><div class="stat-number" id="stEst">0</div><div class="stat-label">Estudiantes</div></div>
+          <div class="stat-card"><div class="stat-icon">👔</div><div class="stat-number" id="stDoc">0</div><div class="stat-label">Docentes</div></div>
+        </div>
+        <div class="section-title">🎁 Cumpleaños de hoy</div>
+        <div id="todayBdays"></div>
+        <div class="section-title">🗓️ El siguiente cumpleaños</div>
+        <div id="nextBday"></div>
+        <button class="btn-register" onclick="openForm()">＋ Registrar integrante</button>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item active" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- ===== LISTA ===== -->
+    <div class="screen" id="lista">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">Mis Compañeros</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="search-bar"><span>🔍</span><input type="text" id="searchInp" placeholder="Buscar compañero..." oninput="renderLista()"></div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-f="todos" onclick="setFilter('todos',this)">Todos</button>
+          <button class="filter-tab" data-f="estudiante" onclick="setFilter('estudiante',this)">Estudiantes</button>
+          <button class="filter-tab" data-f="docente" onclick="setFilter('docente',this)">Docentes</button>
+        </div>
+        <div class="list-header"><h3>Integrantes registrados</h3><span id="memCount">0 integrantes</span></div>
+        <div id="listaContent"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item active" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- ===== CALENDARIO ===== -->
+    <div class="screen" id="calendario">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">Calendario</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="calendar-container">
+          <div class="calendar-nav">
+            <button onclick="cambiarMes(-1)">◀</button>
+            <span class="month-year" id="mesLabel"></span>
+            <button onclick="cambiarMes(1)">▶</button>
+          </div>
+          <div class="calendar-grid" id="calGrid"></div>
+          <div class="calendar-legend">
+            <div class="legend-item"><div class="legend-dot birthday"></div>Cumpleaños</div>
+            <div class="legend-item"><div class="legend-dot today"></div>Hoy</div>
+          </div>
+        </div>
+        <div class="section-title">🎂 Cumpleaños del día</div>
+        <div id="calDayBdays"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item active" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- ===== PROXIMOS ===== -->
+    <div class="screen" id="proximos">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">Próximos Cumpleaños</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="upcoming-list" id="upcomingList"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item active" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- ===== MAS ===== -->
+    <div class="screen" id="mas">
+      <div class="app-header">
+        <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+        <span class="header-title">Más</span>
+        <button class="hdr-btn" onclick="notif()">🔔</button>
+      </div>
+      <div class="scroll-content">
+        <div class="more-section">
+          <div class="more-item" onclick="openForm()"><span class="more-icon">➕</span><span class="more-text">Registrar integrante</span><span class="more-arrow">›</span></div>
+          <div class="more-item" onclick="exportar()"><span class="more-icon">📤</span><span class="more-text">Exportar datos</span><span class="more-arrow">›</span></div>
+          <div class="more-item" onclick="importar()"><span class="more-icon">📥</span><span class="more-text">Importar datos</span><span class="more-arrow">›</span></div>
+          <div class="more-item" onclick="borrarTodo()"><span class="more-icon">🗑️</span><span class="more-text">Borrar todos los datos</span><span class="more-arrow">›</span></div>
+          <div class="more-item" onclick="toast('🎂 CUMPLEAPP v1.0 — VI APSTI')"><span class="more-icon">ℹ️</span><span class="more-text">Acerca de</span><span class="more-arrow">›</span></div>
+        </div>
+        <div class="app-info">
+          <div class="logo">🎂</div>
+          <div class="name">CUMPLEAPP</div>
+          <div class="version">Versión 1.0.0 — VI APSTI</div>
+          <div class="version" style="margin-top:8px">Hecho con 💜</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+        <button class="nav-item" onclick="goTo('lista')"><span class="nav-icon">👥</span><span class="nav-label">Lista</span></button>
+        <button class="nav-item" onclick="goTo('calendario')"><span class="nav-icon">📅</span><span class="nav-label">Calendario</span></button>
+        <button class="nav-item" onclick="goTo('proximos')"><span class="nav-icon">🎂</span><span class="nav-label">Próximos</span></button>
+        <button class="nav-item active" onclick="goTo('mas')"><span class="nav-icon">⭐</span><span class="nav-label">Más</span></button>
+      </div>
+    </div>
+
+    <!-- ===== MODAL FORM ===== -->
+    <div class="modal-overlay" id="modalForm">
+      <div class="modal">
+        <div class="modal-handle"></div>
+        <h2 id="formTitle">Registrar integrante</h2>
+        <div class="form-group"><label>Nombre completo</label><input type="text" id="fName" placeholder="Ej: Juan Pérez"></div>
+        <div class="form-group"><label>Fecha de nacimiento</label><input type="date" id="fBday"></div>
+        <div class="form-group"><label>Rol</label><select id="fRel"><option value="estudiante">🎓 Estudiante</option><option value="docente">👔 Docente</option></select></div>
+        <div class="form-group"><label>Notas (opcional)</label><textarea id="fNotes" placeholder="Gustos, regalo..."></textarea></div>
+        <div class="form-actions">
+          <button class="btn-cancel" onclick="closeForm()">Cancelar</button>
+          <button class="btn-save" onclick="guardar()">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MODAL DETAIL ===== -->
+    <div class="modal-overlay" id="modalDetail">
+      <div class="modal">
+        <div class="modal-handle"></div>
+        <div id="detailBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let personas = JSON.parse(localStorage.getItem('cumpleapp_db') || '[]');
+let editId = null, curFilter = 'todos';
+let calFecha = new Date(), calDiaSel = new Date().getDate();
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const COLORES = ['#6C3CE1','#F43F7A','#10B981','#F59E0B','#3B82F6','#EF4444','#8B5CF6','#EC4899','#14B8A6','#F97316'];
+
+function colorDe(n){let h=0;for(let i=0;i<n.length;i++)h=n.charCodeAt(i)+((h<<5)-h);return COLORES[Math.abs(h)%COLORES.length];}
+function iniciales(n){return n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();}
+function edad(b){const h=new Date(),d=new Date(b+'T00:00:00');let e=h.getFullYear()-d.getFullYear();const m=h.getMonth()-d.getMonth();if(m<0||(m===0&&h.getDate()<d.getDate()))e--;return e;}
+function diasHasta(b){const h=new Date();h.setHours(0,0,0,0);const d=new Date(b+'T00:00:00');let p=new Date(h.getFullYear(),d.getMonth(),d.getDate());if(p<h)p.setFullYear(h.getFullYear()+1);return Math.ceil((p-h)/86400000);}
+function fmtF(b){const d=new Date(b+'T00:00:00');return d.getDate()+' de '+MESES[d.getMonth()];}
+function fmtFL(b){const d=new Date(b+'T00:00:00');return d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();}
+function saveDB(){localStorage.setItem('cumpleapp_db',JSON.stringify(personas));}
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+function goTo(v){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(v).classList.add('active');
+  if(v==='home')renderHome();
+  if(v==='lista')renderLista();
+  if(v==='calendario')renderCal();
+  if(v==='proximos')renderProx();
+}
+
+function toggleMenu(){
+  document.getElementById('sideMenu').classList.toggle('active');
+  document.getElementById('sideOverlay').classList.toggle('active');
+}
+
+function openForm(id){
+  editId=id||null;
+  document.getElementById('formTitle').textContent=id?'Editar integrante':'Registrar integrante';
+  if(id){
+    const p=personas.find(x=>x.id===id);
+    document.getElementById('fName').value=p.nombre;
+    document.getElementById('fBday').value=p.cumple;
+    document.getElementById('fRel').value=p.rel;
+    document.getElementById('fNotes').value=p.notas||'';
+  }else{
+    document.getElementById('fName').value='';
+    document.getElementById('fBday').value='';
+    document.getElementById('fRel').value='estudiante';
+    document.getElementById('fNotes').value='';
+  }
+  document.getElementById('modalForm').classList.add('active');
+}
+
+function closeForm(){document.getElementById('modalForm').classList.remove('active');editId=null;}
+
+function guardar(){
+  const nombre=document.getElementById('fName').value.trim();
+  const cumple=document.getElementById('fBday').value;
+  const rel=document.getElementById('fRel').value;
+  const notas=document.getElementById('fNotes').value.trim();
+  if(!nombre){toast('⚠️ Nombre requerido');return;}
+  if(!cumple){toast('⚠️ Fecha requerida');return;}
+  const obj={id:editId||Date.now().toString(36)+Math.random().toString(36).substr(2,5),nombre,cumple,rel,notas};
+  if(editId){personas[personas.findIndex(x=>x.id===editId)]=obj;toast('✅ Actualizado');}
+  else{personas.push(obj);toast('🎉 Registrado');launchConfetti();}
+  saveDB();closeForm();refresh();
+}
+
+function eliminar(id){
+  const p=personas.find(x=>x.id===id);
+  if(confirm('¿Eliminar a '+p.nombre+'?')){
+    personas=personas.filter(x=>x.id!==id);
+    saveDB();toast('🗑️ Eliminado');closeDetail();refresh();
+  }
+}
+
+function refresh(){
+  const a=document.querySelector('.screen.active');
+  if(a){const id=a.id;if(id==='home')renderHome();if(id==='lista')renderLista();if(id==='calendario')renderCal();if(id==='proximos')renderProx();}
+}
+
+function verDetalle(id){
+  const p=personas.find(x=>x.id===id);
+  const e=edad(p.cumple),dias=diasHasta(p.cumple);
+  const rl=p.rel==='estudiante'?'🎓 Estudiante':'👔 Docente';
+  document.getElementById('detailBody').innerHTML=`
+    <div class="detail-header">
+      <div class="detail-avatar" style="background:${colorDe(p.nombre)}">${iniciales(p.nombre)}</div>
+      <div class="detail-name">${p.nombre}</div>
+      <div class="detail-sub">${rl} · Nació el ${fmtFL(p.cumple)}</div>
+    </div>
+    <div class="detail-row"><span class="ic">🎂</span><div><div class="lb">Edad actual</div><div class="vl">${e} años</div></div></div>
+    <div class="detail-row"><span class="ic">🎉</span><div><div class="lb">Próximo cumple</div><div class="vl">${e+1} años en ${dias} día${dias!==1?'s':''}</div></div></div>
+    <div class="detail-row"><span class="ic">📅</span><div><div class="lb">Fecha de nacimiento</div><div class="vl">${fmtFL(p.cumple)}</div></div></div>
+    ${p.notas?`<div class="detail-notes"><div class="lb">📝 Notas</div><div class="tx">${p.notas}</div></div>`:''}
+    <div class="form-actions">
+      <button class="btn-cancel" onclick="closeDetail()">Cerrar</button>
+      <button class="btn-save" onclick="closeDetail();openForm('${p.id}')">✏️ Editar</button>
+      <button class="btn-save" style="background:#EF4444;flex:0.5" onclick="eliminar('${p.id}')">🗑️</button>
+    </div>`;
+  document.getElementById('modalDetail').classList.add('active');
+}
+
+function closeDetail(){document.getElementById('modalDetail').classList.remove('active');}
+
+function updateStats(){
+  document.getElementById('stTotal').textContent=personas.length;
+  document.getElementById('stEst').textContent=personas.filter(p=>p.rel==='estudiante').length;
+  document.getElementById('stDoc').textContent=personas.filter(p=>p.rel==='docente').length;
+}
+
+function renderHome(){
+  updateStats();
+  const h=new Date();
+  const hs=String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0');
+  const hoy=personas.filter(p=>{const d=new Date(p.cumple+'T00:00:00');return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')===hs;});
+  const tb=document.getElementById('todayBdays');
+  if(hoy.length>0){
+    tb.innerHTML=hoy.map(p=>`<div class="member-card" style="background:#FDE8F4;border-color:#FBCFE8;margin:0 18px 8px" onclick="verDetalle('${p.id}')">
+      <div class="member-avatar" style="background:linear-gradient(135deg,#F43F7A,#FF6B9D)">${iniciales(p.nombre)}</div>
+      <div class="member-info"><div class="member-name">🎂 ${p.nombre}</div><div class="member-bday">¡Cumple ${edad(p.cumple)+1} años hoy!</div></div></div>`).join('');
+  }else{
+    tb.innerHTML='<div class="empty-card pink"><div class="emoji">🎁</div><div class="msg">Hoy no hay cumpleaños registrados.<br>¡Pronto tendremos algo que celebrar!</div></div>';
+  }
+  const nb=document.getElementById('nextBday');
+  if(personas.length===0){
+    nb.innerHTML='<div class="empty-card purple"><div class="emoji">🗓️</div><div class="msg">No hay integrantes registrados.</div></div>';
+  }else{
+    const prox=[...personas].map(p=>({...p,d:diasHasta(p.cumple)})).sort((a,b)=>a.d-b.d)[0];
+    if(prox){
+      nb.innerHTML=`<div class="member-card" style="margin:0 18px 16px" onclick="verDetalle('${prox.id}')">
+        <div class="member-avatar">${iniciales(prox.nombre)}</div>
+        <div class="member-info"><div class="member-name">${prox.nombre}</div><div class="member-bday">${fmtF(prox.cumple)} · en ${prox.d} día${prox.d!==1?'s':''}</div></div>
+        <div style="font-size:24px">🎂</div></div>`;
+    }
+  }
+}
+
+function setFilter(f,btn){
+  curFilter=f;
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderLista();
+}
+
+function renderLista(){
+  const q=document.getElementById('searchInp').value.toLowerCase();
+  let lista=personas.filter(p=>p.nombre.toLowerCase().includes(q)&&(curFilter==='todos'||p.rel===curFilter)).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  document.getElementById('memCount').textContent=lista.length+' integrante'+(lista.length!==1?'s':'');
+  const c=document.getElementById('listaContent');
+  if(lista.length===0){
+    c.innerHTML='<div class="empty-list"><div class="emoji">🔍</div><div class="msg">No se encontraron integrantes.</div><button class="fab" onclick="openForm()">＋</button></div>';
+    return;
+  }
+  c.innerHTML='<div class="member-list">'+lista.map(p=>{
+    const dias=diasHasta(p.cumple);
+    return `<div class="member-card" onclick="verDetalle('${p.id}')">
+      <div class="member-avatar" style="background:${colorDe(p.nombre)}">${iniciales(p.nombre)}</div>
+      <div class="member-info">
+        <div class="member-name">${p.nombre}</div>
+        <div class="member-role">${p.rel==='estudiante'?'🎓 Estudiante':'👔 Docente'}</div>
+        <div class="member-bday">🎂 ${fmtF(p.cumple)}${dias<=7&&dias>=0?' · <span style="color:#F43F7A">🎉'+(dias===0?'HOY':' en '+dias+'d')+'</span>':''}</div>
+      </div>
+      <div class="member-actions">
+        <button onclick="event.stopPropagation();openForm('${p.id}')">✏️</button>
+        <button onclick="event.stopPropagation();eliminar('${p.id}')">🗑️</button>
+      </div></div>`;
+  }).join('')+'</div>';
+}
+
+function cambiarMes(d){calFecha.setMonth(calFecha.getMonth()+d);renderCal();}
+
+function renderCal(){
+  const y=calFecha.getFullYear(),m=calFecha.getMonth();
+  document.getElementById('mesLabel').textContent=MESES[m]+' '+y;
+  const primer=new Date(y,m,1),ultimo=new Date(y,m+1,0);
+  const inicio=(primer.getDay()+6)%7;
+  const hoy=new Date();
+  const bdays=new Set();
+  personas.forEach(p=>{const d=new Date(p.cumple+'T00:00:00');if(d.getMonth()===m)bdays.add(d.getDate());});
+  let html=['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map(d=>`<div class="day-header">${d}</div>`).join('');
+  for(let i=0;i<inicio;i++)html+='<div class="day-cell empty"></div>';
+  for(let d=1;d<=ultimo.getDate();d++){
+    let cls='day-cell';
+    if(d===hoy.getDate()&&m===hoy.getMonth()&&y===hoy.getFullYear())cls+=' today';
+    if(bdays.has(d))cls+=' has-birthday';
+    html+=`<div class="${cls}" onclick="selDia(${d})">${d}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML=html;
+  renderDiaBdays();
+}
+
+function selDia(d){calDiaSel=d;renderDiaBdays();}
+
+function renderDiaBdays(){
+  const y=calFecha.getFullYear(),m=calFecha.getMonth(),d=calDiaSel;
+  const lista=personas.filter(p=>{const dt=new Date(p.cumple+'T00:00:00');return dt.getMonth()===m&&dt.getDate()===d;});
+  const c=document.getElementById('calDayBdays');
+  if(lista.length===0){
+    c.innerHTML='<div class="day-birthdays"><div class="emoji">📅</div><div class="msg">No hay cumpleaños el '+d+' de '+MESES[m]+'.</div></div>';
+  }else{
+    c.innerHTML=lista.map(p=>`<div class="member-card" style="margin:0 18px 8px" onclick="verDetalle('${p.id}')">
+      <div class="member-avatar" style="background:${colorDe(p.nombre)}">${iniciales(p.nombre)}</div>
+      <div class="member-info"><div class="member-name">${p.nombre}</div><div class="member-role">${p.rel==='estudiante'?'🎓 Estudiante':'👔 Docente'} · ${edad(p.cumple)} años</div></div></div>`).join('');
+  }
+}
+
+function renderProx(){
+  const c=document.getElementById('upcomingList');
+  if(personas.length===0){
+    c.innerHTML='<div class="empty-card purple" style="margin:20px 0"><div class="emoji">🎂</div><div class="msg">No hay integrantes registrados.<br>¡Agrega el primero!</div></div>';
+    return;
+  }
+  const lista=[...personas].map(p=>({...p,d:diasHasta(p.cumple)})).sort((a,b)=>a.d-b.d);
+  const grupos={};
+  lista.forEach(p=>{const d=new Date(p.cumple+'T00:00:00');const k=MESES[d.getMonth()]+' '+d.getFullYear();if(!grupos[k])grupos[k]=[];grupos[k].push(p);});
+  let html='';
+  for(const[mes,items]of Object.entries(grupos)){
+    html+='<div class="section-title">'+mes+'</div>';
+    items.forEach(p=>{
+      const esHoy=p.d===0;
+      html+=`<div class="upcoming-card" onclick="verDetalle('${p.id}')" style="${esHoy?'border-color:#F43F7A;background:#FFF0F5':''}">
+        <div class="upcoming-days" style="${esHoy?'background:#F43F7A':''}"><span class="num">${esHoy?'🎂':p.d}</span><span class="label">${esHoy?'hoy':'días'}</span></div>
+        <div class="member-avatar" style="background:${colorDe(p.nombre)};width:44px;height:44px;font-size:15px">${iniciales(p.nombre)}</div>
+        <div class="upcoming-info"><div class="name">${p.nombre}${esHoy?' 🎉':''}</div><div class="date">${p.rel==='estudiante'?'🎓':'👔'} ${p.rel} · ${fmtF(p.cumple)}</div></div>
+        <div class="upcoming-emoji">🎂</div></div>`;
+    });
+  }
+  c.innerHTML=html;
+}
+
+function notif(){
+  const h=new Date();
+  const hoy=personas.filter(p=>{const d=new Date(p.cumple+'T00:00:00');return d.getMonth()===h.getMonth()&&d.getDate()===h.getDate();});
+  if(hoy.length>0)toast('🎂 ¡'+hoy[0].nombre+' cumple hoy!');
+  else toast('🔔 No hay cumpleaños hoy');
+}
+
+function exportar(){
+  if(personas.length===0){toast('⚠️ Sin datos');return;}
+  const blob=new Blob([JSON.stringify(personas,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='cumpleapp_'+new Date().toISOString().split('T')[0]+'.json';
+  a.click();toast('📤 Exportado');
+}
+
+function importar(){
+  const i=document.createElement('input');i.type='file';i.accept='.json';
+  i.onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      try{
+        const d=JSON.parse(ev.target.result);
+        if(Array.isArray(d)){
+          const ids=new Set(personas.map(p=>p.id));let n=0;
+          d.forEach(p=>{if(!ids.has(p.id)){personas.push(p);n++;}});
+          saveDB();refresh();toast('📥 '+n+' importados');
+        }
+      }catch{toast('⚠️ Inválido');}
+    };
+    r.readAsText(f);
+  };
+  i.click();
+}
+
+function borrarTodo(){
+  if(confirm('¿Borrar todos los datos?')){
+    personas=[];saveDB();refresh();toast('🗑️ Datos borrados');
+  }
+}
+
+function launchConfetti(){
+  const c=document.getElementById('confetti');
+  const colors=['#7B3FA0','#D8B4FE','#F43F7A','#FBCFE8','#FFD700','#FF6B6B','#4ECDC4'];
+  for(let i=0;i<35;i++){
+    const p=document.createElement('div');p.className='confetti-piece';
+    p.style.left=Math.random()*100+'%';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDelay=Math.random()*2+'s';
+    p.style.animationDuration=(2+Math.random()*2)+'s';
+    p.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    p.style.width=(6+Math.random()*8)+'px';
+    p.style.height=(6+Math.random()*8)+'px';
+    c.appendChild(p);
+  }
+  setTimeout(()=>c.innerHTML='',4000);
+}
+
+document.getElementById('modalForm').addEventListener('click',e=>{if(e.target===e.currentTarget)closeForm();});
+document.getElementById('modalDetail').addEventListener('click',e=>{if(e.target===e.currentTarget)closeDetail();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();closeDetail();}});
+
+updateStats();
+</script>
+</body>
+</html>
